@@ -3,10 +3,15 @@ const express = require('express');
 const cors = require('cors');
 const testDB = require('./functions/connect');
 const attendXRoutes = require('./routes/attendx');
+const tokenRoutes = require('./routes/tokens');
+
+// Import table creation functions
 const { createStudentsTable } = require('./modals/createTables');
 const { createCoursesTable } = require('./modals/createCourses');
 const { createLecturersTable } = require('./modals/createLecturers');
 const { createAttendanceTable } = require('./modals/createAttendance');
+const { createClassLecturesTable } = require('./modals/createLecturesTable');
+const { createTokensTable } = require('./modals/createTokensTable');
 
 // Test database connection
 testDB();
@@ -16,6 +21,8 @@ createStudentsTable();
 createCoursesTable();
 createLecturersTable();
 createAttendanceTable();
+createClassLecturesTable();
+createTokensTable();
 
 // Initialize express app
 const app = express();
@@ -34,7 +41,7 @@ app.get('/', (req, res) => {
 
 // Use AttendX routes
 app.use('/attendx', attendXRoutes);
-
+app.use('/tokens', tokenRoutes);
 
 // Start the server
 app.listen(PORT, () => {
